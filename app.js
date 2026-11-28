@@ -420,7 +420,6 @@ function returnToEmotions() {
 function resumeMiniGame() {
   choiceSection.hidden = true;
   feedbackPanel.hidden = true;
-  gamePanel.hidden = false;
   gameNext.focus();
 }
 
