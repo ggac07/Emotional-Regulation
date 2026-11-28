@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minigame</title>
+    <link rel="stylesheet" href="breathing-minigame.css">
+</head>
+<body>
+
+    <button class="back-button" onclick="window.location.href='index.html'">
+        ← Back
+    </button>
+
+    <div class="game-area">
+
+        <h1>Charge!</h1>
+
+        <button id="chargeButton" class="arrow-button">
+            ↑
+        </button>
+
+        <div class="charge-container">
+            <span>CHARGE</span>
+            <div class="charge-bar">
+                <div id="chargeFill"></div>
+            </div>
+            <span id="chargeText">0%</span>
+        </div>
+
+    </div>
+
+    <script src="breathing-minigame.js"></script>
+</body>
+</html>
