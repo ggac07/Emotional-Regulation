@@ -4,33 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minigame</title>
+    <title>Breathing Exercise</title>
     <link rel="stylesheet" href="breathing-minigame.css">
 </head>
+
 <body>
 
     <button class="back-button" onclick="window.location.href='index.html'">
         ← Back
     </button>
 
-    <div class="game-area">
+    <div class="game-area" id="gameArea">
 
-        <h1>Charge!</h1>
+        <!-- DDR arrow lanes -->
+        <div class="rhythm-area">
 
-        <button id="chargeButton" class="arrow-button">
-            ↑
-        </button>
+            <div class="lane">
+                <div class="note-container" id="notes-left"></div>
+                <button class="arrow" data-direction="left">←</button>
+            </div>
 
+            <div class="lane">
+                <div class="note-container" id="notes-down"></div>
+                <button class="arrow" data-direction="down">↓</button>
+            </div>
+
+            <div class="lane">
+                <div class="note-container" id="notes-up"></div>
+                <button class="arrow" data-direction="up">↑</button>
+            </div>
+
+            <div class="lane">
+                <div class="note-container" id="notes-right"></div>
+                <button class="arrow" data-direction="right">→</button>
+            </div>
+
+        </div>
+
+        <!-- Breathing instructions -->
+        <div class="instruction-area">
+
+            <h1 id="instructionText">Breathe in</h1>
+
+            <p id="instructionSubtext">
+                Hold the UP arrow
+            </p>
+
+            <p id="roundText">Round 1 of 3</p>
+
+        </div>
+
+        <!-- Charge bar -->
         <div class="charge-container">
+
             <span>CHARGE</span>
+
             <div class="charge-bar">
                 <div id="chargeFill"></div>
             </div>
+
             <span id="chargeText">0%</span>
+
         </div>
 
     </div>
 
+    <!-- Victory screen -->
+    <div id="winScreen" class="win-screen">
+
+        <h1>Game Won!</h1>
+
+        <p>
+            Well done! You've completed all 3 rounds
+            of your breathing exercise.
+        </p>
+
+        <button onclick="window.location.href='index.html'">
+            Return Home
+        </button>
+
+    </div>
+
     <script src="breathing-minigame.js"></script>
+
 </body>
 </html>
