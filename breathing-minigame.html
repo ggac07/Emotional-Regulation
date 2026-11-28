@@ -14,29 +14,32 @@
         ← Back
     </button>
 
+
     <div class="game-area" id="gameArea">
 
         <!-- DDR arrow lanes -->
-        <div class="rhythm-area">
+        <div class="rhythm-area" id="rhythmArea">
+
+            <div class="hit-line" id="hitLine"></div>
 
             <div class="lane">
                 <div class="note-container" id="notes-left"></div>
-                <button class="arrow" data-direction="left">←</button>
+                <button class="arrow" data-direction="left" aria-label="Left">←</button>
             </div>
 
             <div class="lane">
                 <div class="note-container" id="notes-down"></div>
-                <button class="arrow" data-direction="down">↓</button>
+                <button class="arrow" data-direction="down" aria-label="Down">↓</button>
             </div>
 
             <div class="lane">
                 <div class="note-container" id="notes-up"></div>
-                <button class="arrow" data-direction="up">↑</button>
+                <button class="arrow" data-direction="up" aria-label="Up">↑</button>
             </div>
 
             <div class="lane">
                 <div class="note-container" id="notes-right"></div>
-                <button class="arrow" data-direction="right">→</button>
+                <button class="arrow" data-direction="right" aria-label="Right">→</button>
             </div>
 
         </div>
@@ -44,10 +47,14 @@
         <!-- Breathing instructions -->
         <div class="instruction-area">
 
+            <div class="orb-wrap" aria-hidden="true">
+                <div class="orb" id="orb"></div>
+            </div>
+
             <h1 id="instructionText">Breathe in</h1>
 
             <p id="instructionSubtext">
-                Hold the UP arrow
+                Watch the arrow come down
             </p>
 
             <p id="roundText">Round 1 of 3</p>
@@ -57,7 +64,7 @@
         <!-- Charge bar -->
         <div class="charge-container">
 
-            <span>CHARGE</span>
+            <span>BREATH</span>
 
             <div class="charge-bar">
                 <div id="chargeFill"></div>
@@ -72,16 +79,23 @@
     <!-- Victory screen -->
     <div id="winScreen" class="win-screen">
 
-        <h1>Game Won!</h1>
+        <h1>Nice work!</h1>
 
         <p>
-            Well done! You've completed all 3 rounds
-            of your breathing exercise.
+            You finished all 3 rounds of the breathing exercise.
         </p>
 
-        <button onclick="window.location.href='index.html'">
-            Return Home
-        </button>
+        <div class="win-buttons">
+
+            <button class="secondary" onclick="window.location.reload()">
+                Play Again
+            </button>
+
+            <button onclick="window.location.href='index.html'">
+                Return Home
+            </button>
+
+        </div>
 
     </div>
 
