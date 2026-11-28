@@ -16,6 +16,7 @@ const emotionProfiles = [
     overlays: [
       { image: "Flush.png" },
       { image: "Angry temples.png" }
+    ]
   },
   { id: "Sadness", names: ["Sadness", "Sad"], image: "Maya crying.png" },
   {
