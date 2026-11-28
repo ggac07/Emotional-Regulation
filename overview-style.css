@@ -25,6 +25,186 @@ body {
   min-height: 100vh;
 }
 
+.scenario-screen {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: center;
+}
+
+.scenario-intro {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scenario-screen .scenario-text,
+.scenario-screen .urge-text {
+  width: 100%;
+  max-width: 900px;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(182, 165, 201, 0.8);
+  border-radius: 16px;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.shuffle-scenario-button {
+  min-height: 40px;
+  padding: 0.45rem 1.4rem;
+  color: #ffffff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.shuffle-scenario-button:hover:not(:disabled) {
+  background: #60447f;
+}
+
+.shuffle-scenario-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.shuffle-scenario-button:focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 3px;
+}
+
+.scenario-prompt {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.avatar-layout {
+  display: grid;
+  width: 100%;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 390px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 1.5rem);
+}
+
+.avatar-stack {
+  position: relative;
+  width: 100%;
+  max-height: 48vh;
+  aspect-ratio: 16 / 9;
+  background: url("Hallway background.png") center / cover no-repeat;
+}
+
+.avatar-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.avatar-image {
+  z-index: 0;
+}
+
+#avatar-overlay-one {
+  z-index: 1;
+}
+
+#avatar-overlay-two {
+  z-index: 2;
+}
+
+.heartbeat-overlay {
+  animation: heart-clear 1s steps(1, end) infinite;
+}
+
+@keyframes heart-clear {
+  0%, 49.9% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat-overlay {
+    animation: none;
+  }
+}
+
+.scenario-screen .scenario-text strong,
+.scenario-screen .urge-text strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.game-button-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.breathing-game-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.5rem;
+  color: #ffffff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.breathing-game-button:hover {
+  background: #60447f;
+}
+
+.empty-button {
+  width: 100%;
+  min-height: 56px;
+  background: #ffffff;
+  border: 2px solid var(--card-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.empty-button:hover {
+  background: var(--accent-soft);
+}
+
+.breathing-game-button:focus-visible,
+.empty-button:focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 3px;
+}
+
+.scenario-screen .screen-message {
+  margin: 0;
+}
+
 .scene {
   width: 100%;
   max-width: 1040px;
@@ -74,9 +254,24 @@ body {
 }
 
 .hearts {
-  color: var(--danger);
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.heart-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.heart-icon.is-empty {
+  width: 31px;
+  height: 31px;
+  filter: grayscale(1);
+  opacity: 0.34;
 }
 
 .sound-controls {
@@ -212,8 +407,18 @@ body {
 }
 
 .avatar-space {
+  display: grid;
+  place-items: center;
   width: 100%;
-  aspect-ratio: 2560 / 1540;
+  aspect-ratio: 2560 / 1440;
+}
+
+.avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .emotion-button {
@@ -399,6 +604,29 @@ body {
 }
 
 @media (max-width: 700px) {
+  .scenario-screen {
+    padding: 1rem 0.75rem;
+  }
+
+  .scenario-screen .scenario-text,
+  .scenario-screen .urge-text {
+    padding: 0.8rem;
+  }
+
+  .avatar-layout {
+    grid-template-columns: minmax(3.5rem, 0.75fr) minmax(0, 1.5fr) minmax(3.5rem, 0.75fr);
+    gap: 0.45rem;
+  }
+
+  .game-button-column {
+    gap: 0.45rem;
+  }
+
+  .breathing-game-button,
+  .empty-button {
+    min-height: 48px;
+  }
+
   .scene {
     padding: 1rem 1rem 1.5rem;
   }

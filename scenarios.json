@@ -1,0 +1,182 @@
+[
+  {
+    "emotion": "Anxious",
+    "scenario": "You have to give a presentation in front of your class tomorrow. You are worried people will laugh at you.",
+    "urge": "Avoid school, make an excuse or refuse to present.",
+    "consequence": "You might feel relieved temporarily, but your anxiety could increase next time you have to speak in front of people."
+  },
+  {
+    "emotion": "Anxious",
+    "scenario": "You are starting at a new school and don't know anyone.",
+    "urge": "Stay quiet, avoid talking to people or spend break times alone.",
+    "consequence": "You might miss opportunities to make new friends and feel even more isolated."
+  },
+  {
+    "emotion": "Anxious",
+    "scenario": "Your teacher asks you to stay behind after class but doesn't explain why.",
+    "urge": "Panic, overthink everything or assume you've done something wrong.",
+    "consequence": "You may become increasingly stressed before finding out what the teacher wants."
+  },
+  {
+    "emotion": "Anxious",
+    "scenario": "You are walking into school and realise you have forgotten your homework, which is due in your first lesson.",
+    "urge": "Make up an excuse, hide from the teacher or skip the lesson.",
+    "consequence": "You may get into more trouble and feel even more anxious about explaining what happened."
+  },
+  {
+    "emotion": "Anxious",
+    "scenario": "You receive a message from someone saying, \"We need to talk tomorrow\", but they won't tell you what it's about.",
+    "urge": "Keep checking your phone, overthink the message or ask lots of people what it means.",
+    "consequence": "You may spend the whole evening worrying about something that might not be serious."
+  },
+  {
+    "emotion": "Embarrassed",
+    "scenario": "You trip over your bag and fall in front of everyone in the school corridor.",
+    "urge": "Run away, hide or get angry with anyone who laughs.",
+    "consequence": "You might miss the opportunity to realise that people will probably forget about it quickly."
+  },
+  {
+    "emotion": "Embarrassed",
+    "scenario": "You answer a question confidently in class but get it completely wrong, and people laugh.",
+    "urge": "Never put your hand up again or make a rude comment back.",
+    "consequence": "You may lose confidence and become afraid of participating in lessons."
+  },
+  {
+    "emotion": "Embarrassed",
+    "scenario": "You accidentally send a private message about someone to the wrong group chat.",
+    "urge": "Delete the message, deny sending it or blame someone else.",
+    "consequence": "People might lose trust in you, and the situation could become bigger."
+  },
+  {
+    "emotion": "Embarrassed",
+    "scenario": "Your phone starts playing a loud video in the middle of a quiet lesson.",
+    "urge": "Blame someone else, hide your phone or laugh it off even though you feel uncomfortable.",
+    "consequence": "You could get into trouble and feel self-conscious for the rest of the lesson."
+  },
+  {
+    "emotion": "Sad",
+    "scenario": "Your best friend has started spending all their time with someone else and doesn't seem interested in hanging out with you.",
+    "urge": "Ignore them, stop talking to them or assume they don't like you anymore.",
+    "consequence": "Your friendship could become more distant without understanding what is happening."
+  },
+  {
+    "emotion": "Sad",
+    "scenario": "Your friendship group goes out together but doesn't invite you.",
+    "urge": "Withdraw from everyone, delete them from social media or send angry messages.",
+    "consequence": "You might feel even more lonely and create further conflict."
+  },
+  {
+    "emotion": "Sad",
+    "scenario": "You try really hard to get selected for the school team but don't make it.",
+    "urge": "Give up, stop practising or tell yourself you're not good enough.",
+    "consequence": "You could lose motivation and miss opportunities to improve."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "Your sibling goes into your bedroom and takes something without asking.",
+    "urge": "Shout at them, take something of theirs or deliberately break something.",
+    "consequence": "You could end up arguing, damaging belongings and getting into trouble."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "A friend shares a secret that you trusted them to keep.",
+    "urge": "Share one of their secrets, send an angry message or end the friendship immediately.",
+    "consequence": "The disagreement could escalate, and both of you may get hurt."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "You are blamed for something at school that someone else did.",
+    "urge": "Shout at the teacher, walk out of the classroom or refuse to cooperate.",
+    "consequence": "You could get into trouble and find it harder to explain what actually happened."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "Someone posts an embarrassing picture of you on social media without your permission.",
+    "urge": "Post something embarrassing about them in return.",
+    "consequence": "The situation could escalate, lead to online bullying and result in both of you getting into trouble."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "Your friend makes a joke about your appearance in front of other people, and everyone laughs.",
+    "urge": "Make an even nastier comment about them.",
+    "consequence": "The situation could turn into an argument and damage your friendship."
+  },
+  {
+    "emotion": "Angry",
+    "scenario": "Your parent or guardian takes your phone away because you haven't completed your homework.",
+    "urge": "Shout, slam doors or refuse to speak to them.",
+    "consequence": "You could lose your phone for longer and create more arguments at home."
+  },
+  {
+    "emotion": "Overwhelmed",
+    "scenario": "You have three pieces of homework due tomorrow, an exam to revise for and a club to attend.",
+    "urge": "Give up, ignore everything or spend hours scrolling on your phone.",
+    "consequence": "Your work may pile up, making you feel even more stressed."
+  },
+  {
+    "emotion": "Overwhelmed",
+    "scenario": "You get home from a busy day at school, and everyone in your family wants something from you.",
+    "urge": "Snap at everyone, shout or lock yourself away.",
+    "consequence": "You might end up arguing with your family and feel guilty afterwards."
+  },
+  {
+    "emotion": "Overwhelmed",
+    "scenario": "Your phone keeps buzzing with messages, and you feel pressure to reply to everyone straight away.",
+    "urge": "Ignore everyone, throw your phone down or send short, rude replies.",
+    "consequence": "Friends might misunderstand your responses, and you may feel more stressed."
+  },
+  {
+    "emotion": "Overwhelmed",
+    "scenario": "You have fallen out with two different friendship groups, and both are expecting you to take their side.",
+    "urge": "Block everyone, send angry messages or agree with everyone just to keep the peace.",
+    "consequence": "You may become more stressed and find yourself caught in the middle of more arguments."
+  },
+  {
+    "emotion": "Worried",
+    "scenario": "Your best friend hasn't replied to your messages all day, and you start thinking they might be upset with you.",
+    "urge": "Keep messaging them, check when they're online or assume they don't want to be your friend.",
+    "consequence": "You might increase your anxiety and create unnecessary tension in the friendship."
+  },
+  {
+    "emotion": "Worried",
+    "scenario": "You hear rumours that people are talking about you behind your back.",
+    "urge": "Confront everyone, spread rumours about them or stop going near them.",
+    "consequence": "The situation could turn into an argument or bullying."
+  },
+  {
+    "emotion": "Worried",
+    "scenario": "Your parents have been arguing a lot recently, and you are scared they might split up.",
+    "urge": "Keep everything to yourself, blame yourself or try to stop them arguing.",
+    "consequence": "You might feel responsible for something that isn't your fault and carry unnecessary stress."
+  },
+  {
+    "emotion": "Worried",
+    "scenario": "Your friends are making plans for the weekend, but nobody has invited you.",
+    "urge": "Send lots of messages asking why or block everyone.",
+    "consequence": "You might create more tension in the friendship group and feel even more isolated."
+  },
+  {
+    "emotion": "Guilty",
+    "scenario": "You laugh when someone is being teased, even though you know it isn't kind.",
+    "urge": "Pretend nothing happened or join in so your friends don't turn against you.",
+    "consequence": "The person being teased may feel even more hurt, and you may feel worse about yourself."
+  },
+  {
+    "emotion": "Guilty",
+    "scenario": "You accidentally break something at home and blame your sibling.",
+    "urge": "Keep lying and hope nobody finds out.",
+    "consequence": "Your sibling might get into trouble, and your family may lose trust in you."
+  },
+  {
+    "emotion": "Guilty",
+    "scenario": "You get angry with a family member and say something really hurtful that you later regret.",
+    "urge": "Avoid them, pretend it didn't happen or blame them for making you angry.",
+    "consequence": "The relationship could become strained, and the other person may feel hurt for longer."
+  },
+  {
+    "emotion": "Guilty",
+    "scenario": "You copy your friend's homework and the teacher finds out. Your friend gets blamed too.",
+    "urge": "Deny everything and let your friend take the blame.",
+    "consequence": "Your friend could lose trust in you, and the situation could become more serious."
+  }
+]

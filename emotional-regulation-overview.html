@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3eef9">
-  <title>Emotional Regulation | Scenario Game</title>
+  <title>Emotional Regulation</title>
   <link rel="stylesheet" href="overview-style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+<<<<<<< HEAD
+  <main class="scenario-screen">
+    <section class="scenario-intro">
+      <p class="scenario-text"><strong>Scenario:</strong> <span id="scenario-text"></span></p>
+      <button class="shuffle-scenario-button" id="shuffle-scenario" type="button" disabled>Start</button>
+      <p class="scenario-prompt">Please help Maya regulate her emotions.</p>
+=======
   <main class="scene">
     <header class="top-bar">
       <a class="brand" href="#" aria-label="Emotional Regulation home">Pause &amp; Play</a>
@@ -25,7 +31,7 @@
       </div>
       <div class="heart-meter" aria-label="3 hearts remaining">
         <span class="heart-label">Hearts</span>
-        <span class="hearts" aria-hidden="true">♥ ♥ ♥</span>
+        <span class="hearts" aria-hidden="true"></span>
       </div>
     </header>
     <p class="audio-note" id="audio-note" aria-live="polite">Audio is off. Start it when you’re ready. Headphones are recommended for binaural beats.</p>
@@ -34,16 +40,37 @@
       <p class="eyebrow">Take a moment to notice</p>
       <h1 id="scenario-heading">What might this person be feeling?</h1>
       <p class="scenario-text" id="scenario-text"></p>
+>>>>>>> 0e81d2bd50f61e01708904d5b676d664427c655d
     </section>
-
-    <section class="choice-section" id="choice-section" aria-labelledby="choice-heading">
-      <div class="section-heading">
-        <h2 id="choice-heading">Choose the emotion that fits best</h2>
-        <p>There are no bad feelings. See if you can name this one.</p>
+    <div class="avatar-layout">
+      <div class="game-button-column" role="group" aria-label="Left game buttons">
+        <button class="empty-button" type="button" data-emotion="Anger" aria-label="Anger game button"></button>
+        <button class="empty-button" type="button" data-emotion="Sadness" aria-label="Sadness game button"></button>
+        <button class="empty-button" type="button" data-emotion="Embarrassed" aria-label="Embarrassed game button"></button>
       </div>
+<<<<<<< HEAD
+      <div class="avatar-stack">
+        <img class="avatar-layer avatar-image" id="avatar-image" src="Maya happy.png" alt="Maya looking happy">
+        <img class="avatar-layer" id="avatar-overlay-one" alt="" aria-hidden="true" hidden>
+        <img class="avatar-layer" id="avatar-overlay-two" alt="" aria-hidden="true" hidden>
+      </div>
+      <div class="game-button-column" role="group" aria-label="Right game buttons">
+        <button class="breathing-game-button" id="breathing-game-button" type="button" data-emotions="Anxiety Overwhelmed" disabled>Breathing game</button>
+        <button class="empty-button" type="button" data-emotion="Worried" aria-label="Worried game button"></button>
+        <button class="empty-button" type="button" data-emotion="Guilty" aria-label="Guilty game button"></button>
+=======
       <div class="emotion-layout" aria-label="Emotion choices">
         <div class="emotion-column" id="emotion-left"></div>
-        <div class="avatar-space" role="img" aria-label="Open space reserved for the avatar character"></div>
+        <div class="avatar-space">
+          <img
+            class="avatar-image"
+            id="avatar-image"
+            src="Maya%20blank.png"
+            alt="Maya with a neutral expression"
+            width="2560"
+            height="1440"
+          >
+        </div>
         <div class="emotion-column" id="emotion-right"></div>
       </div>
       <button class="secondary-button" id="resume-game" type="button" hidden>Continue mini-game</button>
@@ -62,23 +89,11 @@
       <div class="game-progress" id="game-progress"></div>
       <div class="game-actions">
         <button class="secondary-button" id="game-back" type="button" hidden>Back to emotions</button>
-        <button class="primary-button" id="game-next" type="button">Start the game</button>
+        <button class="primary-button" id="game-next" type="button">Play breathing mini-game</button>
+>>>>>>> 0e81d2bd50f61e01708904d5b676d664427c655d
       </div>
-    </section>
-
-    <footer class="urge-panel" aria-labelledby="urge-heading">
-      <div class="urge-content">
-        <div>
-          <p class="eyebrow" id="urge-heading">The urge</p>
-          <p class="urge-text" id="urge-text"></p>
-        </div>
-        <details class="consequence">
-          <summary>What could happen next?</summary>
-          <p id="consequence-text"></p>
-        </details>
-      </div>
-    </footer>
-
+    </div>
+    <p class="urge-text"><strong>Urge:</strong> <span id="urge-text"></span></p>
     <p class="screen-message" id="screen-message" role="status" aria-live="polite"></p>
   </main>
 </body>
