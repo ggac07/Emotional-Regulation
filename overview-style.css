@@ -240,6 +240,7 @@ body {
 
 .emotion-button:focus-visible,
 .primary-button:focus-visible,
+.secondary-button:focus-visible,
 .sound-toggle:focus-visible,
 .sound-controls select:focus-visible,
 .sound-controls input:focus-visible,
@@ -322,6 +323,35 @@ body {
 
 .primary-button:hover {
   background: #60447f;
+}
+
+.game-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.secondary-button {
+  min-height: 46px;
+  margin-top: 1rem;
+  padding: 0.7rem 1.2rem;
+  color: var(--accent);
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.secondary-button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.game-actions .secondary-button {
+  margin-top: 0;
 }
 
 .urge-content {

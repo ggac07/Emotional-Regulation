@@ -120,6 +120,8 @@ const gameIntro = document.querySelector("#game-intro");
 const gameStep = document.querySelector("#game-step");
 const gameProgress = document.querySelector("#game-progress");
 const gameNext = document.querySelector("#game-next");
+const gameBack = document.querySelector("#game-back");
+const resumeGame = document.querySelector("#resume-game");
 const heartMeter = document.querySelector(".heart-meter");
 const heartDisplay = document.querySelector(".hearts");
 const screenMessage = document.querySelector("#screen-message");
@@ -363,6 +365,8 @@ function showScenario() {
   choiceSection.hidden = false;
   feedbackPanel.hidden = true;
   gamePanel.hidden = true;
+  resumeGame.hidden = true;
+  gameBack.hidden = true;
   screenMessage.textContent = "";
   renderEmotions();
 }
@@ -379,6 +383,7 @@ function selectEmotion(emotion, selectedButton) {
       button.disabled = true;
     });
     choiceSection.hidden = true;
+    resumeGame.hidden = false;
     feedbackTitle.textContent = "That's it!";
     feedbackMessage.textContent = `${emotion} fits this situation. Your matching mini-game is ready.`;
     startGame(emotion);
@@ -421,6 +426,21 @@ function startGame(emotion) {
   gameProgress.textContent = `${game.steps.length} small steps`;
   gameNext.textContent = "Start the game";
   gameNext.onclick = advanceGame;
+  gameBack.hidden = false;
+  gamePanel.hidden = false;
+  gameNext.focus();
+}
+
+function returnToEmotions() {
+  gamePanel.hidden = true;
+  choiceSection.hidden = false;
+  feedbackPanel.hidden = false;
+  document.querySelector("#choice-heading").focus();
+}
+
+function resumeMiniGame() {
+  choiceSection.hidden = true;
+  feedbackPanel.hidden = true;
   gamePanel.hidden = false;
   gameNext.focus();
 }
@@ -450,6 +470,9 @@ function restartGame() {
   showScenario();
   document.querySelector("#choice-heading").focus();
 }
+
+gameBack.addEventListener("click", returnToEmotions);
+resumeGame.addEventListener("click", resumeMiniGame);
 
 document.querySelector("#choice-heading").tabIndex = -1;
 

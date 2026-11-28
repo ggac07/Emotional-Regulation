@@ -46,6 +46,7 @@
         <div class="avatar-space" role="img" aria-label="Open space reserved for the avatar character"></div>
         <div class="emotion-column" id="emotion-right"></div>
       </div>
+      <button class="secondary-button" id="resume-game" type="button" hidden>Continue mini-game</button>
     </section>
 
     <section class="feedback-panel" id="feedback-panel" aria-live="polite" hidden>
@@ -59,7 +60,10 @@
       <p class="game-intro" id="game-intro"></p>
       <div class="game-step" id="game-step" aria-live="polite"></div>
       <div class="game-progress" id="game-progress"></div>
-      <button class="primary-button" id="game-next" type="button">Start the game</button>
+      <div class="game-actions">
+        <button class="secondary-button" id="game-back" type="button" hidden>Back to emotions</button>
+        <button class="primary-button" id="game-next" type="button">Start the game</button>
+      </div>
     </section>
 
     <footer class="urge-panel" aria-labelledby="urge-heading">
