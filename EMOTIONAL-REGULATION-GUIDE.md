@@ -1,4 +1,4 @@
-# Emotional-Regulation
+# Emotional Regulation Guide
 Hackathon 2026
 
 ## Adding scenarios
