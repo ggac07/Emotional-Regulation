@@ -1,0 +1,554 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background-color: #fff2b8;
+    font-family: Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-area {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Top buttons */
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    z-index: 10;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #fff9dc;
+    color: #66552d;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.back-button {
+    left: 20px;
+}
+
+.back-button:hover {
+    background: #fff3b0;
+}
+
+/* Lanes */
+
+.rhythm-area {
+    position: absolute;
+    left: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 40%;
+    height: 70vh;
+
+    display: flex;
+    gap: 0;
+
+    background: rgba(255, 249, 220, 0.4);
+
+    border-left: 3px solid rgba(140, 119, 66, 0.2);
+    border-right: 3px solid rgba(140, 119, 66, 0.2);
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.lane {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+
+    border-right: 1px solid rgba(140, 119, 66, 0.18);
+}
+
+.lane:last-child {
+    border-right: none;
+}
+
+/* Line the notes are timed against (position set in JS) */
+
+.hit-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 2px dashed rgba(140, 119, 66, 0.28);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Stationary target arrows */
+
+.arrow {
+    position: absolute;
+
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 65px;
+    height: 65px;
+    padding: 0;
+
+    border: 3px solid #8c7742;
+    border-radius: 15px;
+
+    background: #fff9dc;
+    color: #8c7742;
+
+    font-size: 42px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 3;
+
+    user-select: none;
+    touch-action: none;
+
+    transition:
+        background 0.15s,
+        color 0.15s,
+        box-shadow 0.15s,
+        transform 0.08s;
+}
+
+/* Highlight the arrow that is about to be used */
+
+.arrow.active {
+    background: #f6d878;
+    color: #66552d;
+    border-color: #66552d;
+
+    box-shadow: 0 0 18px rgba(233, 198, 108, 0.8);
+}
+
+/* Target lights up while the note is inside the hit window */
+
+.arrow.ready {
+    background: #e9a83e;
+    border-color: #66552d;
+    color: #66552d;
+
+    box-shadow: 0 0 26px rgba(233, 168, 62, 0.95);
+
+    transform: translateX(-50%) scale(1.12);
+}
+
+/* Visible feedback whenever a key or finger is down */
+
+.arrow.pressed {
+    transform: translateX(-50%) scale(0.94);
+    background: #e9a83e;
+    color: #66552d;
+}
+
+/* Notes */
+
+.note-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Zero-height anchor: its top edge is the centre of the arrow head.
+   JS moves it with translate3d. */
+
+.note {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 0;
+    will-change: transform;
+
+    --note-fill: #f6d878;
+    --note-edge: #8c7742;
+}
+
+.note.up    { --note-fill: #f2c14e; }
+.note.down  { --note-fill: #e8a24a; }
+.note.left,
+.note.right { --note-fill: #d9c27a; }
+
+.note .head {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid var(--note-edge);
+    border-radius: 12px;
+
+    background: var(--note-fill);
+    color: #66552d;
+
+    font-size: 36px;
+    font-weight: bold;
+
+    z-index: 2;
+}
+
+/* Hold tail: grows upward from the head and is eaten as you hold */
+
+.note .tail {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 22px;
+    height: 0;
+
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+
+    border: 3px solid var(--note-edge);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+
+    background: linear-gradient(
+        to top,
+        var(--note-fill),
+        rgba(246, 216, 120, 0.55)
+    );
+
+    opacity: 0.9;
+}
+
+.note.held .head {
+    opacity: 0;
+}
+
+.note.held .tail {
+    animation: tailPulse 1.1s ease-in-out infinite;
+}
+
+.note.paused .tail {
+    animation: none;
+    opacity: 0.45;
+}
+
+@keyframes tailPulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.18); }
+}
+
+/* Judgement popups and hit bursts (live inside .rhythm-area) */
+
+.judgement {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 6;
+
+    font-weight: bold;
+    font-size: 18px;
+    white-space: nowrap;
+    pointer-events: none;
+
+    animation: judgementRise 0.9s ease-out forwards;
+}
+
+.judgement.perfect { color: #b07a00; }
+.judgement.good    { color: #6b5a2e; }
+.judgement.early   { color: #7a6a45; font-size: 15px; }
+.judgement.miss    { color: #a65a3a; }
+
+@keyframes judgementRise {
+    0%   { opacity: 0; margin-top: 10px; }
+    15%  { opacity: 1; }
+    100% { opacity: 0; margin-top: -26px; }
+}
+
+.burst {
+    position: absolute;
+    z-index: 5;
+    width: 70px;
+    height: 70px;
+    margin: -35px 0 0 -35px;
+
+    border: 4px solid #e9a83e;
+    border-radius: 50%;
+    pointer-events: none;
+
+    animation: burstOut 0.5s ease-out forwards;
+}
+
+@keyframes burstOut {
+    from { transform: scale(0.6); opacity: 0.9; }
+    to   { transform: scale(1.9); opacity: 0; }
+}
+
+/* Breathing instructions */
+
+.instruction-area {
+    position: absolute;
+
+    left: 64%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 220px;
+    text-align: center;
+    z-index: 4;
+}
+
+/* Breathing circle */
+
+.orb-wrap {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 18px;
+
+    border: 3px dashed rgba(140, 119, 66, 0.35);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orb {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+
+    background: radial-gradient(circle at 35% 30%, #fff9dc, #f6d878 55%, #e9a83e);
+    box-shadow: 0 0 24px rgba(233, 168, 62, 0.55);
+
+    transform: scale(0.5);
+    transition: transform 0.25s linear;
+}
+
+.instruction-area h1 {
+    color: #66552d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.instruction-area p {
+    color: #6b5a2e;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#roundText {
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+/* Charge bar */
+
+.charge-container {
+    position: absolute;
+
+    right: 9%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    height: 320px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #66552d;
+    font-weight: bold;
+}
+
+.charge-bar {
+    width: 42px;
+    height: 250px;
+
+    border: 3px solid #8c7742;
+    border-radius: 12px;
+
+    background: #fff9dc;
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+}
+
+#chargeFill {
+    width: 100%;
+    height: 100%;
+
+    background: #e9a83e;
+
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+}
+
+#chargeText {
+    font-size: 16px;
+}
+
+/* Victory screen */
+
+.win-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background-color: #fff2b8;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px;
+
+    z-index: 20;
+}
+
+.win-screen.show {
+    display: flex;
+}
+
+.win-screen h1 {
+    color: #66552d;
+    font-size: 45px;
+}
+
+.win-screen p {
+    color: #6b5a2e;
+    font-size: 18px;
+    max-width: 400px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.win-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.win-screen button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+
+    background-color: #e9c66c;
+    color: #66552d;
+
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.win-screen button.secondary {
+    background-color: #fff9dc;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+
+    .rhythm-area {
+        left: 3%;
+        width: 48%;
+        height: 58vh;
+    }
+
+    .arrow {
+        width: 42px;
+        height: 42px;
+        font-size: 27px;
+    }
+
+    .note .head {
+        width: 36px;
+        height: 36px;
+        font-size: 25px;
+    }
+
+    .note .tail {
+        width: 16px;
+    }
+
+    .instruction-area {
+        left: 67%;
+        width: 130px;
+    }
+
+    .orb-wrap {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 10px;
+    }
+
+    .instruction-area h1 {
+        font-size: 21px;
+    }
+
+    .instruction-area p {
+        font-size: 14px;
+    }
+
+    .charge-container {
+        right: 3%;
+        height: 250px;
+    }
+
+    .charge-bar {
+        height: 185px;
+        width: 30px;
+    }
+
+    .judgement {
+        font-size: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .note.held .tail {
+        animation: none;
+    }
+
+    .burst {
+        animation-duration: 0.01s;
+    }
+
+    .arrow,
+    .orb {
+        transition: none;
+    }
+
+}
