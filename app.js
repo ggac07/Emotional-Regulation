@@ -5,6 +5,66 @@ const scenarios = [
     scenario: "You have to deliver a presentation in class, and everyone is looking at you.",
     urge: "I want to leave, run away, or lash out.",
     consequence: "Leaving could mean missing your chance to share. Pausing gives you time to choose what to do next."
+  },
+  {
+    emotion: "Anxiety",
+    scenario: "The teacher asks you a question, and you are not sure of the answer.",
+    urge: "I want to stay quiet, look away, or leave the room.",
+    consequence: "Avoiding the moment might make it harder to ask for help. You can pause, take a breath, and answer what you can."
+  },
+  {
+    emotion: "Anxiety",
+    scenario: "You are about to walk into a new club where you do not know anyone.",
+    urge: "I want to turn around and go home.",
+    consequence: "Leaving means you may miss a chance to meet people. You can take it one small step at a time."
+  },
+  {
+    emotion: "Anxiety",
+    scenario: "You hear your name called and are asked to read aloud to the class.",
+    urge: "I want to hide, freeze, or say I cannot do it.",
+    consequence: "Avoiding the moment could make it feel bigger next time. You can ask for a moment, then try one sentence at a time."
+  },
+  {
+    emotion: "Anger",
+    scenario: "Someone knocks over the model you spent all afternoon building.",
+    urge: "I want to shout at them or knock something over.",
+    consequence: "Reacting while angry could make the disagreement bigger. Taking a pause gives you a chance to explain how you feel."
+  },
+  {
+    emotion: "Sadness",
+    scenario: "Your close friend tells you they are moving to a different town.",
+    urge: "I want to hide away and not talk to anyone.",
+    consequence: "Being alone may make it harder to get support. You could talk with someone you trust when you feel ready."
+  },
+  {
+    emotion: "Embarrassed",
+    scenario: "You trip in the hallway and a few classmates notice.",
+    urge: "I want to disappear or pretend nothing happened.",
+    consequence: "Avoiding everyone might make the moment feel bigger. Most people move on quickly, and you can take a breath and continue when ready."
+  },
+  {
+    emotion: "Overwhelmed",
+    scenario: "You have several assignments due and do not know which one to start.",
+    urge: "I want to give up and avoid all of it.",
+    consequence: "Putting everything off may leave less time later. Choosing one small first step can make the work feel more manageable."
+  },
+  {
+    emotion: "Worried",
+    scenario: "You are waiting to hear how you did on an important test.",
+    urge: "I want to keep checking for the result and imagine everything going wrong.",
+    consequence: "Repeated checking can keep your mind stuck on the worry. A short break can help you focus on what is happening right now."
+  },
+  {
+    emotion: "Guilt",
+    scenario: "You accidentally damage a book that a friend lent you.",
+    urge: "I want to hide it and hope they do not find out.",
+    consequence: "Hiding it could make it harder to repair trust. Being honest gives you a chance to apologise and discuss how to make it right."
+  },
+  {
+    emotion: "Loneliness",
+    scenario: "You see classmates playing together, but nobody has invited you to join.",
+    urge: "I want to sit by myself and assume nobody wants me around.",
+    consequence: "Staying isolated can make it harder to connect. You could try saying hello, asking to join, or talking with someone you trust."
   }
 ];
 
@@ -19,89 +79,26 @@ const emotions = [
   "Loneliness"
 ];
 
-const games = {
-  Anxiety: {
-    title: "5-4-3-2-1 Grounding",
-    intro: "Bring your attention back to the room, one sense at a time.",
-    steps: [
-      "Name five things you can see.",
-      "Notice four things you can feel.",
-      "Listen for three things you can hear.",
-      "Name two things you can smell.",
-      "Notice one thing you can taste, or one slow breath."
-    ]
-  },
-  Anger: {
-    title: "Cool the Sparks",
-    intro: "Give your body a chance to slow down before choosing what to do.",
-    steps: [
-      "Let your hands rest open and unclench your jaw.",
-      "Breathe in slowly through your nose.",
-      "Breathe out gently, a little longer than you breathed in.",
-      "Repeat two more slow breaths."
-    ]
-  },
-  Sadness: {
-    title: "Small Bright Spot",
-    intro: "Look for one small, kind thing you can do for yourself right now.",
-    steps: [
-      "Think of a place or activity that helps you feel a little comfort.",
-      "Choose one tiny step to bring a bit of that comfort closer.",
-      "Remind yourself that small steps count."
-    ]
-  },
-  Embarrassed: {
-    title: "Reset & Reframe",
-    intro: "Treat yourself with the same kindness you would offer a friend.",
-    steps: [
-      "Take one steady breath.",
-      "Say: Everyone makes mistakes and learns at their own pace.",
-      "Think of one thing you can try next time."
-    ]
-  },
-  Overwhelmed: {
-    title: "One Thing at a Time",
-    intro: "Make a big moment feel smaller by focusing on just the next step.",
-    steps: [
-      "Pause and take one slow breath.",
-      "Name the most important thing to do first.",
-      "Choose one small action you can take now."
-    ]
-  },
-  Worried: {
-    title: "Worry Cloud",
-    intro: "Notice a worry, then bring your attention back to what you can do now.",
-    steps: [
-      "Name the worry in a few words.",
-      "Ask yourself: Is there one small thing I can do about it now?",
-      "If not, let the thought pass and notice one thing around you."
-    ]
-  },
-  Guilt: {
-    title: "Make It Right",
-    intro: "Use guilt as a cue to think about a caring next step.",
-    steps: [
-      "Take a breath and name what you wish had gone differently.",
-      "Think of one way to take responsibility or make amends.",
-      "Choose a kind, realistic next step."
-    ]
-  },
-  Loneliness: {
-    title: "Connection Quest",
-    intro: "Find one small way to feel a little more connected.",
-    steps: [
-      "Think of someone who helps you feel safe or welcome.",
-      "Choose a small way to connect, like a hello or a message.",
-      "If reaching out is not possible now, choose one comforting activity."
-    ]
-  }
+const emotionImages = {
+  Anxiety: { src: "Maya%20anxious.png", alt: "Maya looking anxious" },
+  Anger: { src: "Maya%20angry.png", alt: "Maya looking angry" },
+  Sadness: { src: "Maya%20crying.png", alt: "Maya crying" },
+  Embarrassed: { src: "Maya%20Embarrassed%20eyes.png", alt: "Maya looking embarrassed" },
+  Overwhelmed: { src: "Maya%20overwhelmed.png", alt: "Maya looking overwhelmed" },
+  Worried: { src: "Maya%20anxious.png", alt: "Maya showing an anxious expression for worry" },
+  Guilt: { src: "Maya%20Embarrassed%20eyes.png", alt: "Maya looking down, showing a remorseful expression" },
+  Loneliness: { src: "Maya%20crying.png", alt: "Maya looking sad and lonely" }
 };
 
 const maxHearts = 3;
-let hearts = maxHearts;
+const pageParams = new URLSearchParams(window.location.search);
+const requestedHearts = Number(pageParams.get("hearts"));
+let hearts = pageParams.has("hearts") && Number.isInteger(requestedHearts)
+  ? Math.max(0, Math.min(maxHearts, requestedHearts))
+  : maxHearts;
 let currentScenario;
-let previousScenarioIndex = -1;
-let gameStepIndex = -1;
+let wrongGuesses = 0;
+const anxietyScenarios = scenarios.filter((scenario) => scenario.emotion === "Anxiety");
 
 const scenarioText = document.querySelector("#scenario-text");
 const urgeText = document.querySelector("#urge-text");
@@ -125,11 +122,11 @@ const resumeGame = document.querySelector("#resume-game");
 const heartMeter = document.querySelector(".heart-meter");
 const heartDisplay = document.querySelector(".hearts");
 const screenMessage = document.querySelector("#screen-message");
+const avatarImage = document.querySelector("#avatar-image");
 const soundToggle = document.querySelector("#sound-toggle");
 const soundMode = document.querySelector("#sound-mode");
 const soundVolume = document.querySelector("#sound-volume");
 const audioNote = document.querySelector("#audio-note");
-gameNext.onclick = advanceGame;
 
 let audioContext;
 let masterGain;
@@ -328,20 +325,29 @@ document.addEventListener("click", (event) => {
 });
 
 function chooseScenario() {
-  if (scenarios.length === 0) {
-    throw new Error("Add at least one scenario to the scenarios list in app.js.");
+  if (anxietyScenarios.length === 0) {
+    throw new Error("Add at least one Anxiety scenario to the scenarios list in app.js.");
   }
 
-  let nextIndex = Math.floor(Math.random() * scenarios.length);
-  if (scenarios.length > 1 && nextIndex === previousScenarioIndex) {
-    nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (scenarios.length - 1))) % scenarios.length;
-  }
-  previousScenarioIndex = nextIndex;
-  return scenarios[nextIndex];
+  const previousScenario = currentScenario?.scenario || pageParams.get("previousScenario");
+  const choices = previousScenario && anxietyScenarios.length > 1
+    ? anxietyScenarios.filter((scenario) => scenario.scenario !== previousScenario)
+    : anxietyScenarios;
+
+  return choices[Math.floor(Math.random() * choices.length)];
 }
 
 function updateHearts() {
-  heartDisplay.textContent = `${"♥ ".repeat(hearts)}${"♡ ".repeat(maxHearts - hearts)}`.trim();
+  heartDisplay.replaceChildren();
+  for (let index = 0; index < maxHearts; index += 1) {
+    const image = document.createElement("img");
+    const isFull = index < hearts;
+    image.className = isFull ? "heart-icon" : "heart-icon is-empty";
+    image.src = isFull ? "Heart%20small.png" : "Heart%20big.png";
+    image.alt = "";
+    image.draggable = false;
+    heartDisplay.append(image);
+  }
   heartMeter.setAttribute("aria-label", `${hearts} of ${maxHearts} hearts remaining`);
 }
 
@@ -352,16 +358,29 @@ function renderEmotions() {
     button.className = "emotion-button";
     button.type = "button";
     button.textContent = emotion;
-    button.addEventListener("click", () => selectEmotion(emotion, button));
+    button.addEventListener("click", () => selectEmotion(emotion));
     emotionColumns[Math.floor(index / 4)].append(button);
   });
 }
 
+function showEmotionImage(emotion) {
+  const image = emotionImages[emotion];
+  if (!image) {
+    throw new Error(`No character image is assigned to ${emotion}.`);
+  }
+
+  avatarImage.src = image.src;
+  avatarImage.alt = image.alt;
+  avatarImage.classList.remove("avatar-is-worsened");
+}
+
 function showScenario() {
   currentScenario = chooseScenario();
+  wrongGuesses = 0;
   scenarioText.textContent = currentScenario.scenario;
   urgeText.textContent = currentScenario.urge;
   consequenceText.textContent = currentScenario.consequence;
+  showEmotionImage(currentScenario.emotion);
   choiceSection.hidden = false;
   feedbackPanel.hidden = true;
   gamePanel.hidden = true;
@@ -371,64 +390,46 @@ function showScenario() {
   renderEmotions();
 }
 
-function selectEmotion(emotion, selectedButton) {
-  if (hearts === 0 || !gamePanel.hidden) {
-    return;
+function selectEmotion(emotion) {
+  if (!emotions.includes(emotion)) {
+    throw new Error(`Unknown emotion choice: ${emotion}.`);
   }
 
-  feedbackPanel.hidden = false;
-  if (emotion === currentScenario.emotion) {
-    selectedButton.classList.add("is-correct");
-    choiceSection.querySelectorAll(".emotion-button").forEach((button) => {
-      button.disabled = true;
-    });
-    choiceSection.hidden = true;
-    resumeGame.hidden = false;
-    feedbackTitle.textContent = "That's it!";
-    feedbackMessage.textContent = `${emotion} fits this situation. Your matching mini-game is ready.`;
-    startGame(emotion);
+  if (emotion === "Anxiety") {
+    showEmotionImage("Anxiety");
+    openBreathingGame(emotion);
     return;
   }
 
   hearts = Math.max(0, hearts - 1);
+  wrongGuesses += 1;
   updateHearts();
-  selectedButton.classList.add("is-incorrect");
-  selectedButton.disabled = true;
-  feedbackTitle.textContent = hearts === 0 ? "Out of hearts for now" : "Not quite—try another feeling";
-  feedbackMessage.textContent = hearts === 0
-    ? `The feeling in this scenario is ${currentScenario.emotion}. You can restart and try again.`
-    : "Take another look at the situation and choose a different emotion.";
-
-  if (hearts === 0) {
-    choiceSection.querySelectorAll(".emotion-button").forEach((button) => {
-      button.disabled = true;
-    });
-    gameTitle.textContent = "Ready for another try?";
-    gameIntro.textContent = "Restart with three hearts and see if you can spot the feeling.";
-    gameStep.textContent = "";
-    gameProgress.textContent = "";
-    gameNext.textContent = "Try again";
-    gameNext.onclick = restartGame;
-    gamePanel.hidden = false;
-  }
+  showWorsenedAnxiety();
+  screenMessage.textContent = hearts > 0
+    ? `${emotion} is not the match for this scenario. You lost a heart. Try again.`
+    : `${emotion} is not the match. No hearts left—choose Anxiety to start the breathing game.`;
 }
 
-function startGame(emotion) {
-  const game = games[emotion];
-  if (!game) {
-    throw new Error(`No mini-game is assigned to ${emotion}.`);
-  }
+function showWorsenedAnxiety() {
+  const face = wrongGuesses === 1
+    ? { src: "Maya%20overwhelmed.png", alt: "Maya's anxiety is getting stronger" }
+    : { src: "Maya%20crying.png", alt: "Maya looks very distressed by her anxiety" };
 
-  gameStepIndex = -1;
-  gameTitle.textContent = game.title;
-  gameIntro.textContent = game.intro;
-  gameStep.textContent = "Get ready to begin.";
-  gameProgress.textContent = `${game.steps.length} small steps`;
-  gameNext.textContent = "Start the game";
-  gameNext.onclick = advanceGame;
-  gameBack.hidden = false;
-  gamePanel.hidden = false;
-  gameNext.focus();
+  avatarImage.src = face.src;
+  avatarImage.alt = face.alt;
+}
+
+function openBreathingGame(selectedEmotion) {
+  const params = new URLSearchParams({
+    emotion: "Anxiety",
+    selectedEmotion,
+    scenarioEmotion: currentScenario.emotion,
+    scenario: currentScenario.scenario,
+    urge: currentScenario.urge,
+    hearts: String(hearts),
+    previousScenario: currentScenario.scenario
+  });
+  window.location.href = `breathing-minigame.html?${params.toString()}`;
 }
 
 function returnToEmotions() {
@@ -443,32 +444,6 @@ function resumeMiniGame() {
   feedbackPanel.hidden = true;
   gamePanel.hidden = false;
   gameNext.focus();
-}
-
-function advanceGame() {
-  const game = games[currentScenario.emotion];
-  gameStepIndex += 1;
-
-  if (gameStepIndex < game.steps.length) {
-    gameStep.textContent = game.steps[gameStepIndex];
-    gameProgress.textContent = `Step ${gameStepIndex + 1} of ${game.steps.length}`;
-    gameNext.textContent = gameStepIndex === game.steps.length - 1 ? "Finish game" : "Next step";
-    return;
-  }
-
-  gameStep.textContent = "You paused, noticed the feeling, and made room to choose what happens next.";
-  gameProgress.textContent = "Mini-game complete";
-  gameNext.textContent = "Next scenario";
-  gameNext.onclick = showScenario;
-  screenMessage.textContent = "Nice work. Your hearts stay with you for the next round.";
-  gameNext.focus();
-}
-
-function restartGame() {
-  hearts = maxHearts;
-  updateHearts();
-  showScenario();
-  document.querySelector("#choice-heading").focus();
 }
 
 gameBack.addEventListener("click", returnToEmotions);

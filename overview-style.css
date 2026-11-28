@@ -74,9 +74,24 @@ body {
 }
 
 .hearts {
-  color: var(--danger);
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.heart-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.heart-icon.is-empty {
+  width: 31px;
+  height: 31px;
+  filter: grayscale(1);
+  opacity: 0.34;
 }
 
 .sound-controls {
@@ -212,8 +227,18 @@ body {
 }
 
 .avatar-space {
+  display: grid;
+  place-items: center;
   width: 100%;
-  aspect-ratio: 2560 / 1540;
+  aspect-ratio: 2560 / 1440;
+}
+
+.avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .emotion-button {

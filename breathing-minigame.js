@@ -1,215 +1,38 @@
+"use strict";
 
-const arrows = document.querySelectorAll(".arrow");
+const gameParams = new URLSearchParams(window.location.search);
+const gameEmotion = gameParams.get("emotion");
+const selectedEmotion = gameParams.get("selectedEmotion");
+const scenarioEmotion = gameParams.get("scenarioEmotion");
+const gameScenario = gameParams.get("scenario");
+const gameUrge = gameParams.get("urge");
+const emotionContext = document.getElementById("emotionContext");
+const returnUrl = new URL("emotional-regulation-overview.html", window.location.href);
 
-const chargeFill = document.getElementById("chargeFill");
-const chargeText = document.getElementById("chargeText");
-
-const instructionText = document.getElementById("instructionText");
-const instructionSubtext = document.getElementById("instructionSubtext");
-const roundText = document.getElementById("roundText");
-
-const winScreen = document.getElementById("winScreen");
-const gameArea = document.getElementById("gameArea");
-
-// Exercise settings
-const inhaleDuration = 5;
-const holdDuration = 3;
-const exhaleDuration = 5;
-
-const totalRounds = 3;
-
-// DDR settings
-const arrowTravelTime = 2500; // 2.5 seconds to reach target
-const timingWindow = 1200;    // 1.2 seconds to press
-const retryDelay = 700;
-
-// Breathing stages
-const stages = [
-    {
-        name: "Breathe in",
-        direction: "up",
-        duration: inhaleDuration,
-        subtext: "Press and hold UP"
-    },
-    {
-        name: "Hold",
-        direction: null,
-        duration: holdDuration,
-        subtext: "Press and hold the selected arrow"
-    },
-    {
-        name: "Breathe out",
-        direction: "down",
-        duration: exhaleDuration,
-        subtext: "Press and hold DOWN"
-    }
-];
-
-const noteSymbols = {
-    up: "↑",
-    down: "↓",
-    left: "←",
-    right: "→"
-};
-
-// Game state
-let currentStage = 0;
-let currentDirection = "up";
-
-let completedRounds = 0;
-let charge = 0;
-
-let gameState = "approaching";
-// approaching, ready, holding
-
-let lastTime = 0;
-let activeNote = null;
-
-let arrivalTimeout = null;
-let missTimeout = null;
-let retryTimeout = null;
-
-let activeInput = null;
-
-// Random direction for hold phase
-function getRandomHoldDirection() {
-    return Math.random() < 0.5 ? "left" : "right";
+if (gameEmotion && gameScenario && gameUrge) {
+    const choiceText = selectedEmotion
+        ? `You chose ${selectedEmotion}, the correct emotion for this scenario.`
+        : `${gameEmotion} breathing game.`;
+    emotionContext.textContent = `${choiceText} Scenario: ${gameScenario} Urge: ${gameUrge}`;
+    emotionContext.hidden = false;
+    returnUrl.searchParams.set("previousEmotion", scenarioEmotion || gameEmotion);
 }
 
-// Update charge bar
-function updateChargeDisplay() {
-    chargeFill.style.height = charge + "%";
-    chargeText.textContent = Math.floor(charge) + "%";
+if (gameParams.has("hearts")) {
+    returnUrl.searchParams.set("hearts", gameParams.get("hearts"));
 }
 
-// Clear moving arrows and timers
-function clearNotes() {
-
-    clearTimeout(arrivalTimeout);
-    clearTimeout(missTimeout);
-    clearTimeout(retryTimeout);
-
-    document.querySelectorAll(".moving-arrow").forEach(note => {
-        note.remove();
-    });
-
-    activeNote = null;
+if (gameParams.has("previousScenario")) {
+    returnUrl.searchParams.set("previousScenario", gameParams.get("previousScenario"));
 }
 
-// Update active target arrow
-function updateTargetArrows() {
+document.getElementById("backButton").addEventListener("click", () => {
+    window.location.href = returnUrl.href;
+});
 
-    arrows.forEach(arrow => {
-
-        arrow.classList.remove("active");
-        arrow.classList.remove("ready");
-
-        if (arrow.dataset.direction === currentDirection) {
-            arrow.classList.add("active");
-        }
-
-    });
-
-}
-
-// Start a breathing stage
-function updateStage() {
-
-    clearNotes();
-
-    const stage = stages[currentStage];
-
-    // Choose random left or right for holding
-    if (stage.name === "Hold") {
-        currentDirection = getRandomHoldDirection();
-    } else {
-        currentDirection = stage.direction;
-    }
-
-    instructionText.textContent = stage.name;
-
-    instructionSubtext.textContent =
-        "Wait for the arrow to reach the target";
-
-    roundText.textContent =
-        `Round ${completedRounds + 1} of ${totalRounds}`;
-
-    charge = 0;
-    activeInput = null;
-
-    gameState = "approaching";
-
-    updateChargeDisplay();
-    updateTargetArrows();
-
-    // Start the incoming arrow
-    spawnMovingArrow();
-}
-
-// Create incoming arrow
-function spawnMovingArrow() {
-
-    if (winScreen.classList.contains("show")) return;
-
-    gameState = "approaching";
-
-    const container = document.getElementById(
-        `notes-${currentDirection}`
-    );
-
-    if (!container) {
-        console.error("Missing note container:", currentDirection);
-        return;
-    }
-
-    const note = document.createElement("div");
-
-    note.classList.add("moving-arrow");
-    note.textContent = noteSymbols[currentDirection];
-
-    note.style.animationDuration = arrowTravelTime + "ms";
-
-    container.appendChild(note);
-
-    activeNote = note;
-
-    // Arrow reaches target
-    arrivalTimeout = setTimeout(() => {
-
-        if (gameState !== "approaching") return;
-
-        gameState = "ready";
-
-        instructionSubtext.textContent =
-            `NOW! Hold ${currentDirection.toUpperCase()}!`;
-
-        // Highlight target when note arrives
-        arrows.forEach(arrow => {
-            if (arrow.dataset.direction === currentDirection) {
-                arrow.classList.add("ready");
-            }
-        });
-
-        // Player must press within the timing window
-        missTimeout = setTimeout(() => {
-
-            if (gameState === "ready") {
-                retryStage();
-            }
-
-        }, timingWindow);
-
-    }, arrowTravelTime);
-
-}
-
-// Player successfully hits the arrow
-function hitArrow(direction, source) {
-
-    if (direction !== currentDirection) return;
-
-    // Only accept input when arrow reaches target
-    if (gameState !== "ready") return;"use strict";
+document.getElementById("returnHomeButton").addEventListener("click", () => {
+    window.location.href = returnUrl.href;
+});
 
 /* =====================================================
    Settings

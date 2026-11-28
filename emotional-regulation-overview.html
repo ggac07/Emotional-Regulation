@@ -25,7 +25,7 @@
       </div>
       <div class="heart-meter" aria-label="3 hearts remaining">
         <span class="heart-label">Hearts</span>
-        <span class="hearts" aria-hidden="true">♥ ♥ ♥</span>
+        <span class="hearts" aria-hidden="true"></span>
       </div>
     </header>
     <p class="audio-note" id="audio-note" aria-live="polite">Audio is off. Start it when you’re ready. Headphones are recommended for binaural beats.</p>
@@ -43,7 +43,16 @@
       </div>
       <div class="emotion-layout" aria-label="Emotion choices">
         <div class="emotion-column" id="emotion-left"></div>
-        <div class="avatar-space" role="img" aria-label="Open space reserved for the avatar character"></div>
+        <div class="avatar-space">
+          <img
+            class="avatar-image"
+            id="avatar-image"
+            src="Maya%20blank.png"
+            alt="Maya with a neutral expression"
+            width="2560"
+            height="1440"
+          >
+        </div>
         <div class="emotion-column" id="emotion-right"></div>
       </div>
       <button class="secondary-button" id="resume-game" type="button" hidden>Continue mini-game</button>
@@ -62,7 +71,7 @@
       <div class="game-progress" id="game-progress"></div>
       <div class="game-actions">
         <button class="secondary-button" id="game-back" type="button" hidden>Back to emotions</button>
-        <button class="primary-button" id="game-next" type="button">Start the game</button>
+        <button class="primary-button" id="game-next" type="button">Play breathing mini-game</button>
       </div>
     </section>
 
