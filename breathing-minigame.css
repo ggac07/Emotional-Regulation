@@ -20,67 +20,213 @@ body {
     height: 100vh;
     position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
 }
 
-h1 {
-    position: absolute;
-    top: 40px;
-    color: #66552d;
-}
+/* Back button */
 
 .back-button {
     position: absolute;
     top: 20px;
     left: 20px;
-    z-index: 5;
+    z-index: 10;
     padding: 12px 20px;
     border: none;
     border-radius: 10px;
     background: #fff9dc;
+    color: #66552d;
     cursor: pointer;
+    font-size: 16px;
 }
 
-.arrow-button {
-    width: 110px;
-    height: 110px;
-    border: 4px solid #8c7742;
-    border-radius: 20px;
-    background: #f6d878;
-    color: #66552d;
-    font-size: 65px;
+/* Lanes */
+
+.rhythm-area {
+    position: absolute;
+    left: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 40%;
+    height: 70vh;
+
+    display: flex;
+    gap: 0;
+
+    background: rgba(255, 249, 220, 0.4);
+
+    border-left: 3px solid rgba(140, 119, 66, 0.2);
+    border-right: 3px solid rgba(140, 119, 66, 0.2);
+}
+
+.lane {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+
+    border-right: 1px solid rgba(140, 119, 66, 0.18);
+}
+
+.lane:last-child {
+    border-right: none;
+}
+
+/* Stationary target arrows */
+
+.arrow {
+    position: absolute;
+
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 65px;
+    height: 65px;
+
+    border: 3px solid #8c7742;
+    border-radius: 15px;
+
+    background: #fff9dc;
+    color: #8c7742;
+
+    font-size: 42px;
+    font-weight: bold;
+
     cursor: pointer;
+    z-index: 3;
+
     user-select: none;
     touch-action: none;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        box-shadow 0.3s;
 }
 
-.arrow-button:active {
-    background: #e8bd4e;
-    transform: scale(0.95);
+/* Highlight the active arrow */
+
+.arrow.active {
+    background: #f6d878;
+    color: #66552d;
+    border-color: #66552d;
+
+    box-shadow: 0 0 18px rgba(233, 198, 108, 0.8);
 }
+
+/* Moving arrows */
+
+.note-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.moving-arrow {
+    position: absolute;
+
+    top: -70px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid #8c7742;
+    border-radius: 12px;
+
+    background: #f6d878;
+    color: #66552d;
+
+    font-size: 36px;
+    font-weight: bold;
+
+    animation: arrowFall linear forwards;
+}
+
+/* Arrows scroll DOWN */
+
+@keyframes arrowFall {
+    from {
+        top: -70px;
+    }
+
+    to {
+        top: calc(100% + 70px);
+    }
+}
+
+/* Breathing instructions */
+
+.instruction-area {
+    position: absolute;
+
+    left: 64%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 220px;
+    text-align: center;
+    z-index: 4;
+}
+
+.instruction-area h1 {
+    color: #66552d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.instruction-area p {
+    color: #8c7742;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#roundText {
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+/* Charge bar */
 
 .charge-container {
     position: absolute;
-    right: 45px;
+
+    right: 9%;
     top: 50%;
+
     transform: translateY(-50%);
-    height: 300px;
+
+    height: 320px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+
     color: #66552d;
     font-weight: bold;
 }
 
 .charge-bar {
-    width: 35px;
-    height: 230px;
+    width: 42px;
+    height: 250px;
+
     border: 3px solid #8c7742;
-    border-radius: 10px;
+    border-radius: 12px;
+
     background: #fff9dc;
     overflow: hidden;
+
     display: flex;
     align-items: flex-end;
 }
@@ -88,6 +234,130 @@ h1 {
 #chargeFill {
     width: 100%;
     height: 0%;
+
     background: #e9a83e;
-    transition: height 0.05s linear;
+
+    transition: height 0.08s linear;
 }
+
+#chargeText {
+    font-size: 16px;
+}
+
+/* Victory screen */
+
+.win-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background-color: #fff2b8;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px;
+
+    z-index: 20;
+}
+
+.win-screen.show {
+    display: flex;
+}
+
+.win-screen h1 {
+    color: #66552d;
+    font-size: 45px;
+}
+
+.win-screen p {
+    color: #8c7742;
+    font-size: 18px;
+    max-width: 400px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.win-screen button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+
+    background-color: #e9c66c;
+    color: #66552d;
+
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+
+    .rhythm-area {
+        left: 3%;
+        width: 48%;
+        height: 58vh;
+    }
+
+    .arrow {
+        width: 42px;
+        height: 42px;
+        font-size: 27px;
+    }
+
+    .moving-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 25px;
+    }
+
+    .instruction-area {
+        left: 64%;
+        width: 125px;
+    }
+
+    .instruction-area h1 {
+        font-size: 21px;
+    }
+
+    .instruction-area p {
+        font-size: 12px;
+    }
+
+    .charge-container {
+        right: 3%;
+        height: 250px;
+    }
+
+    .charge-bar {
+        height: 185px;
+        width: 30px;
+    }
+
+}
+
+
+/* Moving arrows stop at the target */
+
+.moving-arrow {
+    animation-fill-mode: forwards;
+}
+
+/* Target lights up when arrow arrives */
+
+.arrow.ready {
+    background: #e9a83e;
+    border-color: #66552d;
+    color: #66552d;
+
+    box-shadow: 0 0 25px rgba(233, 168, 62, 0.9);
+
+    transform: translateX(-50%) scale(1.12);
+}
+
+
