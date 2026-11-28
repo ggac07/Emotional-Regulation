@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3eef9">
+  <title>Emotional Regulation</title>
+  <link rel="stylesheet" href="overview-style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <header class="top-bar">
+      <a class="brand" href="#" aria-label="Emotional Regulation home">Pause &amp; Play</a>
+      <div class="sound-controls" aria-label="Background audio controls">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">Play calming audio</button>
+        <label class="sound-mode-label" for="sound-mode">Sound</label>
+        <select id="sound-mode">
+          <option value="lofi">Lo-fi</option>
+          <option value="binaural">Binaural beats</option>
+          <option value="both">Lo-fi + binaural</option>
+        </select>
+        <label class="volume-label" for="sound-volume">Volume</label>
+        <input id="sound-volume" type="range" min="0" max="0.5" step="0.01" value="0.2" aria-label="Audio volume">
+      </div>
+      <div class="heart-meter" aria-label="3 hearts remaining">
+        <span class="heart-label">Hearts</span>
+        <span class="hearts" aria-hidden="true">♥ ♥ ♥</span>
+      </div>
+    </header>
+    <p class="audio-note" id="audio-note" aria-live="polite">Audio is off. Start it when you’re ready. Headphones are recommended for binaural beats.</p>
+
+    <section class="scenario-panel" aria-labelledby="scenario-heading">
+      <p class="eyebrow">Take a moment to notice</p>
+      <h1 id="scenario-heading">What might this person be feeling?</h1>
+      <p class="scenario-text" id="scenario-text"></p>
+    </section>
+
+    <section class="choice-section" id="choice-section" aria-labelledby="choice-heading">
+      <div class="section-heading">
+        <h2 id="choice-heading">Choose the emotion that fits best</h2>
+        <p>There are no bad feelings. See if you can name this one.</p>
+      </div>
+      <div class="emotion-layout" aria-label="Emotion choices">
+        <div class="emotion-column" id="emotion-left"></div>
+        <div class="avatar-space" role="img" aria-label="Open space reserved for the avatar character"></div>
+        <div class="emotion-column" id="emotion-right"></div>
+      </div>
+    </section>
+
+    <section class="feedback-panel" id="feedback-panel" aria-live="polite" hidden>
+      <p class="feedback-title" id="feedback-title"></p>
+      <p id="feedback-message"></p>
+    </section>
+
+    <section class="game-panel" id="game-panel" aria-labelledby="game-title" hidden>
+      <p class="eyebrow">Your matching mini-game</p>
+      <h2 id="game-title"></h2>
+      <p class="game-intro" id="game-intro"></p>
+      <div class="game-step" id="game-step" aria-live="polite"></div>
+      <div class="game-progress" id="game-progress"></div>
+      <button class="primary-button" id="game-next" type="button">Start the game</button>
+    </section>
+
+    <footer class="urge-panel" aria-labelledby="urge-heading">
+      <div class="urge-content">
+        <div>
+          <p class="eyebrow" id="urge-heading">The urge</p>
+          <p class="urge-text" id="urge-text"></p>
+        </div>
+        <details class="consequence">
+          <summary>What could happen next?</summary>
+          <p id="consequence-text"></p>
+        </details>
+      </div>
+    </footer>
+
+    <p class="screen-message" id="screen-message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
